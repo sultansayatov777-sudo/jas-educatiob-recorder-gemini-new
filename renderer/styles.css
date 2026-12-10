@@ -1,0 +1,75 @@
+:root {
+  --indigo: #1e1b4b;
+  --indigo-2: #312e81;
+  --indigo-soft: #e0e7ff;
+  --yellow: #facc15;
+  --bg: #f5f5fb;
+  --text: #1f2033;
+  --muted: #6b6f85;
+  --red: #dc2626;
+  --line: #e4e4ef;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+
+.top { display: flex; align-items: center; gap: 18px; padding: 14px 24px; background: var(--indigo); color: #fff; }
+.brand { display: flex; align-items: baseline; gap: 6px; }
+.logo { font-weight: 800; font-size: 22px; color: var(--yellow); letter-spacing: 1px; }
+.logo-sub { font-weight: 700; font-size: 13px; letter-spacing: 3px; }
+.subtitle { color: #c7c9f0; flex: 1; }
+nav button { background: transparent; color: #c7c9f0; border: 0; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+nav button.active { background: var(--indigo-2); color: #fff; }
+
+main { max-width: 980px; margin: 0 auto; padding: 20px 24px 40px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+h2 { font-size: 16px; margin: 0 0 10px; }
+h2 small { font-weight: 400; color: var(--muted); font-size: 12px; }
+.row { display: flex; gap: 12px; align-items: flex-end; }
+.row.center { align-items: center; margin: 14px 0; }
+.grow { flex: 1; }
+
+label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 12px; }
+label small { display: block; font-weight: 400; color: var(--muted); margin-top: 4px; }
+input, select, textarea { display: block; width: 100%; margin-top: 5px; padding: 9px 11px; border: 1px solid #cfd0e0; border-radius: 8px; font: inherit; background: #fff; }
+textarea { resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--indigo-soft); border-color: var(--indigo-2); }
+fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px 4px; margin: 0 0 14px; }
+legend { font-weight: 700; padding: 0 6px; }
+
+button { font: inherit; cursor: pointer; }
+.primary { background: var(--indigo); color: #fff; border: 0; border-radius: 8px; padding: 10px 20px; font-weight: 600; }
+.secondary { background: var(--indigo-soft); color: var(--indigo); border: 0; border-radius: 8px; padding: 9px 14px; font-weight: 600; white-space: nowrap; }
+.link { background: none; border: 0; color: var(--indigo-2); text-decoration: underline; padding: 0; }
+
+.manager { color: var(--muted); padding-bottom: 20px; }
+.rec { background: var(--yellow); color: var(--indigo); border: 0; border-radius: 999px; padding: 13px 28px; font-size: 16px; font-weight: 800; }
+.rec.recording { background: var(--red); color: #fff; }
+.rec:disabled { opacity: .5; cursor: default; }
+.clock { font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 700; color: var(--indigo); }
+
+.meters { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.meter span { font-size: 12px; color: var(--muted); }
+.bar { height: 8px; background: #eceef6; border-radius: 99px; overflow: hidden; margin-top: 4px; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #22c55e, var(--yellow)); transition: width .1s; }
+.hint { color: var(--muted); font-size: 12px; margin: 12px 0 0; }
+.status { margin-top: 10px; font-weight: 600; color: var(--indigo-2); }
+.errors div { margin-top: 8px; padding: 8px 12px; background: #fef2f2; color: #991b1b; border-radius: 8px; font-size: 13px; }
+
+.banner { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
+
+.transcript { max-height: 380px; overflow-y: auto; }
+.transcript .empty { color: var(--muted); }
+.line { display: grid; grid-template-columns: 56px 90px 1fr; gap: 8px; padding: 5px 0; border-bottom: 1px solid #f1f1f7; }
+.line time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.line b.manager { color: var(--indigo-2); }
+.line b.client { color: #b45309; }
+
+.report h2 { margin-top: 18px; }
+.report table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 8px 0; }
+.report th, .report td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; }
+.report th { background: var(--indigo-soft); }
+
+.state { font-weight: 400; font-size: 12px; margin-left: 6px; }
+.state.ok { color: #15803d; }
+.state.no { color: var(--red); }
+.saved { color: #15803d; align-self: center; }

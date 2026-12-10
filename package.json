@@ -1,0 +1,53 @@
+{
+  "name": "jas-lesson-recorder",
+  "productName": "JAS Lesson Recorder",
+  "version": "1.0.0",
+  "description": "Запись, транскрибация и анализ вводных уроков JAS Education",
+  "main": "src/main.js",
+  "author": "JAS Education",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never"
+  },
+  "devDependencies": {
+    "electron": "^36.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "kz.jaseducation.lessonrecorder",
+    "productName": "JAS Lesson Recorder",
+    "files": [
+      "src/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "JAS Lesson Recorder"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.business",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Программа записывает голос менеджера на вводном уроке.",
+        "NSAudioCaptureUsageDescription": "Программа записывает звук звонка (ученик и родители) на вводном уроке.",
+        "NSScreenCaptureUsageDescription": "Доступ нужен, чтобы записывать звук звонка из Zoom или Google Meet. Экран не записывается."
+      }
+    }
+  }
+}

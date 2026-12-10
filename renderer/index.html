@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; media-src 'self' blob:" />
+  <title>JAS Lesson Recorder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">JAS</span><span class="logo-sub">EDUCATION</span></div>
+    <div class="subtitle">Запись вводных уроков</div>
+    <nav>
+      <button data-tab="lesson" class="active">Урок</button>
+      <button data-tab="settings">Настройки</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Урок ===== -->
+    <section id="tab-lesson" class="tab">
+      <div id="macBanner" class="banner" hidden>
+        <b>Нужно разрешение macOS.</b> Чтобы записывать звук Zoom / Meet, включите JAS Lesson Recorder в
+        «Системные настройки → Конфиденциальность и безопасность → Запись экрана и системного звука», затем перезапустите программу.
+        <button id="openMacScreen" class="link">Открыть настройки</button>
+      </div>
+      <div id="keyBanner" class="banner" hidden>
+        Сначала укажите своё имя и ключ API во вкладке <b>«Настройки»</b>.
+      </div>
+
+      <div class="card control">
+        <div class="row">
+          <label class="grow">Имя ученика
+            <input id="student" placeholder="Например: Айгерим Н." />
+          </label>
+          <div class="manager">Менеджер: <b id="managerLabel">—</b></div>
+        </div>
+        <div class="row center">
+          <button id="recBtn" class="rec">● Начать запись</button>
+          <div id="clock" class="clock">00:00</div>
+        </div>
+        <div class="meters">
+          <div class="meter"><span>Менеджер (микрофон)</span><div class="bar"><i id="meterMic"></i></div></div>
+          <div class="meter"><span>Клиент (звук звонка)</span><div class="bar"><i id="meterSys"></i></div></div>
+        </div>
+        <p class="hint">Начните запись до звонка. Используйте наушники: тогда голос клиента не попадает в микрофон и реплики не путаются.
+          Предупредите ученика и родителей, что урок записывается.</p>
+        <div id="status" class="status"></div>
+        <div id="errors" class="errors"></div>
+      </div>
+
+      <div class="card">
+        <h2>Расшифровка <small>(обновляется по ходу урока с задержкой около минуты)</small></h2>
+        <div id="transcript" class="transcript"><p class="empty">Здесь появится текст разговора.</p></div>
+      </div>
+
+      <div id="resultCard" class="card" hidden>
+        <div class="row">
+          <h2 class="grow">Отчёт по уроку</h2>
+          <button id="openDir" class="secondary">Открыть папку урока</button>
+        </div>
+        <div id="report" class="report"></div>
+      </div>
+    </section>
+
+    <!-- ===== Настройки ===== -->
+    <section id="tab-settings" class="tab" hidden>
+      <form id="settingsForm" class="card form">
+        <label>Имя менеджера
+          <input name="managerName" placeholder="Как вас зовут" />
+        </label>
+
+        <label>Папка для записей
+          <div class="row"><input name="outputDir" class="grow" readonly /><button type="button" id="chooseDir" class="secondary">Выбрать…</button></div>
+          <small>Можно выбрать папку Google Drive на компьютере — тогда записи и отчёты сами окажутся в общем Диске.</small>
+        </label>
+
+        <fieldset>
+          <legend>Распознавание речи</legend>
+          <label>Ключ OpenAI API <span id="openaiState" class="state"></span>
+            <input name="openaiKey" type="password" placeholder="sk-…  (нужен только для моделей OpenAI)" autocomplete="off" />
+          </label>
+          <div class="row">
+            <label class="grow">Модель
+              <select name="transcribeModel">
+                <option value="gemini-3.8-flash">Gemini 3.8 Flash — нужен только ключ Gemini</option>
+                <option value="whisper-1">OpenAI whisper-1 — точные таймкоды, нужен ключ OpenAI</option>
+                <option value="gpt-4o-transcribe">OpenAI gpt-4o-transcribe — без таймкодов внутри фрагмента</option>
+              </select>
+            </label>
+            <label>Длина фрагмента, сек
+              <input name="segmentSeconds" type="number" min="20" max="300" step="10" />
+            </label>
+          </div>
+          <label>Подсказка для распознавания (термины, имена)
+            <textarea name="transcribePrompt" rows="2"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Анализ урока</legend>
+          <div class="row">
+            <label class="grow">Сервис
+              <select name="analysisProvider">
+                <option value="anthropic">Claude (Anthropic)</option>
+                <option value="gemini">Gemini (Google)</option>
+                <option value="openai">OpenAI</option>
+              </select>
+            </label>
+            <label class="grow">Модель
+              <input name="analysisModel" />
+            </label>
+          </div>
+          <label>Ключ Anthropic API <span id="anthropicState" class="state"></span>
+            <input name="anthropicKey" type="password" placeholder="sk-ant-…  (нужен, если выбран Claude)" autocomplete="off" />
+          </label>
+          <label>Ключ Gemini API <span id="geminiState" class="state"></span>
+            <input name="geminiKey" type="password" placeholder="AIza…  (нужен, если выбран Gemini)" autocomplete="off" />
+          </label>
+          <label>Чек-лист вводного урока
+            <textarea name="checklist" rows="12"></textarea>
+          </label>
+          <button type="button" id="resetChecklist" class="link">Вернуть чек-лист по умолчанию</button>
+        </fieldset>
+
+        <div class="row">
+          <button type="submit" class="primary">Сохранить</button>
+          <span id="saved" class="saved"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="markdown.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
